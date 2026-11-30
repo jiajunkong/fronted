@@ -1,0 +1,391 @@
+/* ==========================================================
+   客服预订模块 —— 独立样式文件
+   只作用于 .bk- 前缀的类，不修改 style.css，不影响其他页面
+   负责人：<填你的名字>
+   ========================================================== */
+
+/* ---- 整体容器 ---- */
+.bk-wrap {
+  padding: 90px 0 70px;
+  background-color: #f7f7f7;
+}
+
+.bk-card {
+  background: #fff;
+  padding: 35px 30px;
+  border: 1px solid #eee;
+  border-radius: 2px;
+  margin-bottom: 30px;
+}
+
+.bk-card-title {
+  font-family: 'Open Sans', serif;
+  font-size: 22px;
+  color: #333;
+  margin: 0 0 8px;
+  letter-spacing: 0.5px;
+}
+
+.bk-card-sub {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+/* ---- 表单控件 ---- */
+.bk-wrap label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.bk-wrap .form-group {
+  margin-bottom: 20px;
+}
+
+.bk-wrap .form-control {
+  height: 46px;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  box-shadow: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.bk-wrap textarea.form-control {
+  height: auto;
+  min-height: 90px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.bk-wrap .form-control:focus {
+  border-color: #31cec3;
+  box-shadow: none;
+}
+
+.bk-wrap .form-control.bk-invalid {
+  border-color: #e05b5b;
+  background-color: #fff8f8;
+}
+
+.bk-err {
+  display: none;
+  color: #e05b5b;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.bk-err.show {
+  display: block;
+}
+
+/* ---- 提交按钮 ---- */
+.bk-submit {
+  display: inline-block;
+  width: 100%;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  background-color: #31cec3;
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background-color .3s;
+}
+
+.bk-submit:hover,
+.bk-submit:focus {
+  background-color: #25b3a9;
+  color: #fff;
+  outline: none;
+}
+
+.bk-submit:disabled {
+  background-color: #b9e7e3;
+  cursor: not-allowed;
+}
+
+/* ---- 订单摘要 ---- */
+.bk-sum {
+  border-top: 1px dashed #e5e5e5;
+  padding-top: 18px;
+  margin-top: 18px;
+}
+
+.bk-sum-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: #666;
+  padding: 7px 0;
+}
+
+.bk-sum-row strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.bk-sum-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid #eee;
+  margin-top: 12px;
+  padding-top: 16px;
+}
+
+.bk-sum-total span {
+  font-size: 15px;
+  color: #666;
+}
+
+.bk-sum-total strong {
+  font-size: 28px;
+  color: #31cec3;
+  font-weight: 700;
+}
+
+.bk-sum-total strong small {
+  font-size: 14px;
+  color: #999;
+  font-weight: 400;
+}
+
+/* 数据来源提示（后端接口 / 本地存储） */
+.bk-datasource {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #aaa;
+  text-align: right;
+}
+
+/* ---- 客服卡片 ---- */
+.bk-cs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bk-cs-list li {
+  display: flex;
+  align-items: flex-start;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.9;
+  padding: 6px 0;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.bk-cs-list li:last-child {
+  border-bottom: none;
+}
+
+.bk-cs-list i {
+  color: #31cec3;
+  font-size: 16px;
+  width: 26px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.bk-cs-list a {
+  color: #666;
+  text-decoration: none;
+}
+
+.bk-cs-list a:hover {
+  color: #31cec3;
+}
+
+.bk-cs-btn {
+  display: block;
+  width: 100%;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  margin-top: 20px;
+  border: 1px solid #31cec3;
+  border-radius: 2px;
+  color: #31cec3;
+  font-size: 14px;
+  cursor: pointer;
+  background: #fff;
+  transition: all .3s;
+}
+
+.bk-cs-btn:hover {
+  background: #31cec3;
+  color: #fff;
+}
+
+.bk-cs-panel {
+  display: none;
+  margin-top: 18px;
+  padding: 18px;
+  background: #f7f7f7;
+  border-left: 3px solid #31cec3;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.9;
+}
+
+.bk-cs-panel.show {
+  display: block;
+}
+
+.bk-cs-panel p {
+  margin: 0 0 8px;
+}
+
+.bk-cs-panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- 提交成功面板 ---- */
+.bk-success {
+  display: none;
+  margin-top: 30px;
+  padding: 30px;
+  background: #f2fbfa;
+  border: 1px solid #b7ebe6;
+  text-align: center;
+}
+
+.bk-success.show {
+  display: block;
+}
+
+.bk-success h4 {
+  font-family: 'Open Sans', serif;
+  font-size: 22px;
+  color: #25b3a9;
+  margin: 0 0 12px;
+}
+
+.bk-success p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.bk-success .bk-no {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 26px;
+  background: #fff;
+  border: 1px dashed #31cec3;
+  color: #333;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* ---- 我的预订 ---- */
+.bk-orders {
+  padding: 70px 0 90px;
+  background: #fff;
+}
+
+.bk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.bk-table th {
+  background: #f7f7f7;
+  color: #333;
+  font-weight: 600;
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.bk-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f2f2f2;
+  color: #666;
+}
+
+.bk-table tr:hover td {
+  background: #fcfcfc;
+}
+
+.bk-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #eafaf8;
+  color: #25b3a9;
+  font-size: 12px;
+  border-radius: 2px;
+}
+
+.bk-cancel {
+  color: #e05b5b;
+  cursor: pointer;
+  font-size: 13px;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.bk-cancel:hover {
+  text-decoration: underline;
+}
+
+.bk-empty {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  padding: 50px 0;
+}
+
+/* ---- 手机端 ---- */
+@media (max-width: 767px) {
+  .bk-wrap {
+    padding: 50px 0 40px;
+  }
+
+  .bk-card {
+    padding: 25px 18px;
+    margin-bottom: 20px;
+  }
+
+  .bk-sum-total strong {
+    font-size: 24px;
+  }
+
+  .bk-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .bk-orders {
+    padding: 40px 0 50px;
+  }
+}
+
+/* 未登录提示条 */
+.bk-login-tip {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  background: #fff7e6;
+  border-left: 3px solid #f0a020;
+  color: #a06000;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.bk-login-link {
+  color: #31cec3;
+  margin-left: 8px;
+  text-decoration: underline;
+}

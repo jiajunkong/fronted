@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html class="" lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="MAX 酒店后台管理">
+	<title>后台管理 · MAX 酒店</title>
+	<link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700' rel='stylesheet' type='text/css'>
+	<link rel="stylesheet" type="text/css" href="libraries/lib.css">
+	<link rel="stylesheet" type="text/css" href="css/plugins.css">
+	<link rel="stylesheet" type="text/css" href="css/navigation-menu.css">
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<link rel="stylesheet" type="text/css" href="css/booking.css">
+	<link rel="stylesheet" type="text/css" href="css/hotel-api.css">
+</head>
+
+<body>
+	<header class="header-section container-fluid no-padding">
+		<div class="menu-block container-fluid" style="background:#fff;">
+			<div class="container">
+				<nav class="navbar ow-navigation">
+					<div class="navbar-header">
+						<a title="Logo" href="index.html" class="navbar-brand"><img src="images/logo.png" alt="MAX 酒店"></a>
+					</div>
+					<div class="navbar-collapse collapse" id="navbar">
+						<ul class="nav navbar-nav">
+							<li><a href="index.html">首页</a></li>
+							<li><a href="rooms.html">客房</a></li>
+							<li><a href="dining.html">餐饮</a></li>
+							<li><a href="entertainment.html">娱乐</a></li>
+							<li><a href="my.html">我的</a></li>
+							<li class="active"><a href="admin.html">后台管理</a></li>
+						</ul>
+					</div>
+				</nav>
+			</div>
+		</div>
+	</header>
+
+	<main class="admin-wrap container-fluid">
+		<div class="container">
+
+			<!-- 未登录 / 非管理员 -->
+			<div id="adminLogin" style="display:none;">
+				<div class="admin-login">
+					<h4 style="margin:0 0 8px;font-size:22px;color:#333;">后台登录</h4>
+					<p style="color:#999;font-size:13px;margin-bottom:22px;">请使用管理员账号登录（admin / admin123）</p>
+					<form id="adminLoginForm" novalidate>
+						<div class="form-group">
+							<label>用户名</label>
+							<input type="text" class="form-control" id="adminUsername" placeholder="管理员账号">
+						</div>
+						<div class="form-group">
+							<label>密码</label>
+							<input type="password" class="form-control" id="adminPassword" placeholder="密码">
+						</div>
+						<button type="submit" class="auth-btn">登录后台</button>
+						<div class="auth-msg" id="adminLoginMsg"></div>
+					</form>
+				</div>
+			</div>
+
+			<!-- 后台主体 -->
+			<div id="adminMain" style="display:none;">
+				<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+					<h3 style="margin:0;font-size:24px;color:#333;">后台管理</h3>
+					<div>
+						<span id="adminWho" style="color:#999;font-size:13px;margin-right:14px;"></span>
+						<button type="button" class="mini-btn" id="btnRefresh">刷新数据</button>
+						<button type="button" class="mini-btn danger" id="btnAdminLogout">退出</button>
+					</div>
+				</div>
+
+				<!-- 统计 -->
+				<div class="stat-grid" id="statGrid"></div>
+
+				<!-- 订单 -->
+				<div class="admin-panel">
+					<h4>
+						<span>订单管理</span>
+						<span class="admin-filters">
+							<select id="statusFilter">
+								<option value="">全部状态</option>
+								<option>待确认</option>
+								<option>已确认</option>
+								<option>已入住</option>
+								<option>已完成</option>
+								<option>已取消</option>
+							</select>
+							<input type="text" id="searchText" placeholder="搜订单号 / 姓名 / 手机号" style="width:220px;">
+						</span>
+					</h4>
+					<table class="admin-table" id="bookingTable">
+						<thead>
+							<tr>
+								<th>订单号</th><th>项目</th><th>日期</th><th>数量</th><th>金额</th>
+								<th>联系人</th><th>手机</th><th>状态</th><th>操作</th>
+							</tr>
+						</thead>
+						<tbody id="bookingBody"></tbody>
+					</table>
+					<div class="bk-empty" id="bookingEmpty" style="display:none;">没有符合条件的订单</div>
+				</div>
+
+				<!-- 房型 -->
+				<div class="admin-panel">
+					<h4>
+						<span>房型管理</span>
+						<span><button type="button" class="mini-btn" id="btnAddRoom">+ 新增房型</button></span>
+					</h4>
+					<table class="admin-table" id="roomTable">
+						<thead>
+							<tr>
+								<th>ID</th><th>名称</th><th>价格</th><th>面积</th><th>床型</th><th>可住</th><th>状态</th><th>操作</th>
+							</tr>
+						</thead>
+						<tbody id="roomBody"></tbody>
+					</table>
+				</div>
+
+				<!-- 餐饮管理 -->
+				<div class="admin-panel">
+					<h4>
+						<span>餐饮管理</span>
+						<span><button type="button" class="mini-btn" id="btnAddDish">+ 新增菜品</button></span>
+					</h4>
+					<table class="admin-table" id="dishTable">
+						<thead>
+							<tr><th>ID</th><th>名称</th><th>价格</th><th>分类</th><th>状态</th><th>操作</th></tr>
+						</thead>
+						<tbody id="dishBody"></tbody>
+					</table>
+				</div>
+
+				<!-- 娱乐管理 -->
+				<div class="admin-panel">
+					<h4>
+						<span>娱乐管理</span>
+						<span><button type="button" class="mini-btn" id="btnAddActivity">+ 新增活动</button></span>
+					</h4>
+					<table class="admin-table" id="activityTable">
+						<thead>
+							<tr><th>ID</th><th>名称</th><th>开放时间</th><th>状态</th><th>操作</th></tr>
+						</thead>
+						<tbody id="activityBody"></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<!-- 房型编辑弹窗 -->
+	<div class="modal-mask" id="roomModal">
+		<div class="modal-box">
+			<h4 id="roomModalTitle">新增房型</h4>
+			<form id="roomForm" novalidate>
+				<input type="hidden" id="roomId">
+				<div class="form-group">
+					<label>房型名称</label>
+					<input type="text" class="form-control" id="roomName" placeholder="例如：亲子家庭房">
+				</div>
+				<div class="form-group">
+					<label>每晚价格（元）</label>
+					<input type="number" class="form-control" id="roomPrice" placeholder="例如：680">
+				</div>
+				<div class="form-group">
+					<label>面积（㎡）</label>
+					<input type="number" class="form-control" id="roomArea" placeholder="例如：55">
+				</div>
+				<div class="form-group">
+					<label>床型</label>
+					<input type="text" class="form-control" id="roomBed" placeholder="例如：1.8m 大床">
+				</div>
+				<div class="form-group">
+					<label>可住人数</label>
+					<input type="number" class="form-control" id="roomCapacity" placeholder="例如：2">
+				</div>
+				<div class="form-group">
+					<label>描述</label>
+					<textarea class="form-control" id="roomDesc" placeholder="房型介绍"></textarea>
+				</div>
+				<div class="form-group">
+					<label>图片路径</label>
+					<input type="text" class="form-control" id="roomImage" placeholder="images/offer-1.jpg">
+				</div>
+				<div class="form-group">
+					<label>标签（逗号分隔）</label>
+					<input type="text" class="form-control" id="roomTags" placeholder="海景,浴缸,阳台">
+				</div>
+				<div class="form-group">
+					<label>状态</label>
+					<select class="form-control" id="roomStatus">
+						<option value="1">上架</option>
+						<option value="0">下架</option>
+					</select>
+				</div>
+				<div class="modal-actions">
+					<button type="button" class="mini-btn" id="btnCancelRoom">取消</button>
+					<button type="submit" class="mini-btn" id="btnSaveRoom">保存</button>
+				</div>
+				<div class="auth-msg" id="roomMsg"></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- 菜品编辑弹窗 -->
+	<div class="modal-mask" id="dishModal">
+		<div class="modal-box">
+			<h4 id="dishModalTitle">新增菜品</h4>
+			<form id="dishForm" novalidate>
+				<input type="hidden" id="dishId">
+				<div class="form-group"><label>菜品名称</label><input type="text" class="form-control" id="dishName"></div>
+				<div class="form-group"><label>价格（元）</label><input type="number" class="form-control" id="dishPrice"></div>
+				<div class="form-group"><label>分类</label><input type="text" class="form-control" id="dishCategory" placeholder="西餐 / 海鲜 / 定制"></div>
+				<div class="form-group"><label>描述</label><textarea class="form-control" id="dishDesc"></textarea></div>
+				<div class="form-group"><label>图片路径</label><input type="text" class="form-control" id="dishImage" placeholder="images/offer-1.jpg"></div>
+				<div class="form-group"><label>状态</label>
+					<select class="form-control" id="dishStatus"><option value="1">上架</option><option value="0">下架</option></select>
+				</div>
+				<div class="modal-actions">
+					<button type="button" class="mini-btn" id="btnCancelDish">取消</button>
+					<button type="submit" class="mini-btn" id="btnSaveDish">保存</button>
+				</div>
+				<div class="auth-msg" id="dishMsg"></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- 娱乐活动编辑弹窗 -->
+	<div class="modal-mask" id="activityModal">
+		<div class="modal-box">
+			<h4 id="activityModalTitle">新增活动</h4>
+			<form id="activityForm" novalidate>
+				<input type="hidden" id="activityId">
+				<div class="form-group"><label>活动名称</label><input type="text" class="form-control" id="activityTitle"></div>
+				<div class="form-group"><label>开放时间</label><input type="text" class="form-control" id="activityTime" placeholder="每日 07:00 - 22:00"></div>
+				<div class="form-group"><label>描述</label><textarea class="form-control" id="activityDesc"></textarea></div>
+				<div class="form-group"><label>图片路径</label><input type="text" class="form-control" id="activityImage" placeholder="images/service-1.jpg"></div>
+				<div class="form-group"><label>状态</label>
+					<select class="form-control" id="activityStatus"><option value="1">上架</option><option value="0">下架</option></select>
+				</div>
+				<div class="modal-actions">
+					<button type="button" class="mini-btn" id="btnCancelActivity">取消</button>
+					<button type="submit" class="mini-btn" id="btnSaveActivity">保存</button>
+				</div>
+				<div class="auth-msg" id="activityMsg"></div>
+			</form>
+		</div>
+	</div>
+
+	<script src="js/jquery.min.js"></script>
+	<script src="libraries/lib.js"></script>
+	<script src="js/auth.js"></script>
+	<script src="js/admin.js"></script>
+</body>
+</html>

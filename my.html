@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]> <html class="ie6"> <![endif]-->
+<!--[if IE 7 ]>    <html class="ie7"> <![endif]-->
+<!--[if IE 8 ]>    <html class="ie8"> <![endif]-->
+<!--[if IE 9 ]>    <html class="ie9"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--><html class="" lang="zh-CN"><!--<![endif]-->
+<head>
+	<meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+	<title>我的 · MAX 酒店</title>
+	<link rel="icon" type="image/x-icon" href="images//favicon.ico" />
+	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="images//apple-touch-icon-114x114-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="72x72" href="images//apple-touch-icon-72x72-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" href="images//apple-touch-icon-57x57-precomposed.png">
+	<link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic,800,800italic' rel='stylesheet' type='text/css'>
+	<link href="https://fonts.googleapis.com/css?family=Vollkorn:400,400i,700,700i" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="revolution/css/settings.css">
+	<link rel="stylesheet" type="text/css" href="revolution/css/layers.css">
+	<link rel="stylesheet" type="text/css" href="revolution/css/navigation.css">
+    <link rel="stylesheet" type="text/css" href="libraries/lib.css">
+	<link rel="stylesheet" type="text/css" href="css/plugins.css">
+	<link rel="stylesheet" type="text/css" href="css/navigation-menu.css">	
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<link rel="stylesheet" type="text/css" href="css/hotel-api.css">
+	<link rel="stylesheet" type="text/css" href="css/booking.css">
+	<!--[if lt IE 9]>
+		<script src="js/html5/respond.min.js"></script>
+    <![endif]-->
+</head>
+<body data-offset="200" data-spy="scroll" data-target=".ow-navigation">
+	<!-- Header -->
+	<header class="header-section container-fluid no-padding">
+		<!-- Top Header -->
+		<div class="top-header container-fluid no-padding">
+			<div class="container">
+				<div class="col-md-7 col-sm-6 col-xs-12 info">
+					<p><i class="icon icon-Pointer"></i>美国纽约东街35号</p>
+					<p><i class="icon icon-Phone2"></i><a href="tel:(+01)1234567890" title="电话" class="phone">(+01) 123 456 7890</a></p>
+				</div>
+				<div class="col-md-5 col-sm-6 col-xs-12 header-social"> 
+					<h5>关注我们</h5>
+					<ul>
+						<li><a href="#" title="推特"><i class="fa fa-twitter"></i></a></li>
+						<li><a href="#" title="脸书"><i class="fa fa-facebook"></i></a></li>
+						<li><a href="#" title="谷歌"><i class="fa fa-google-plus"></i></a></li>
+						<li><a href="#" title="领英"><i class="fa fa-linkedin"></i></a></li>
+						<li><a href="#" title="猫途鹰"><i class="fa fa-tripadvisor"></i></a></li>
+					</ul>
+				</div>
+			</div>
+		</div><!-- Top Header /- -->
+		<!-- Menu Block -->
+		<div class="menu-block container-fluid">
+			<div class="container">
+				<nav class="navbar ow-navigation">
+					<div class="navbar-header">
+						<button aria-controls="navbar" aria-expanded="false" data-target="#navbar" data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+							<span class="sr-only">切换导航</span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+						</button>
+						<a title="Logo1" href="index.html" class="navbar-brand"><img src="images/logo.png"></a>
+					</div>
+					<div class="navbar-collapse collapse" id="navbar">
+						<ul class="nav navbar-nav">
+							<li><a href="index.html" title="首页">首页</a></li>
+							<li><a href="rooms.html" title="客房">客房</a></li>
+							<li><a href="dining.html" title="餐饮">餐饮</a></li>
+							<li><a href="entertainment.html" title="娱乐">娱乐</a></li>
+							<li class="active"><a href="my.html" title="我的">我的</a></li>
+						</ul>						
+					</div>
+				</nav>
+			</div>
+		</div><!-- Menu Block /- -->
+	</header>
+
+	<main>
+		<!-- Page Banner -->
+		<div class="page-banner contact-banner container-fluid no-padding">
+			<div class="banner-content">
+				<h3>我的</h3>
+				<ol class="breadcrumb">
+					<li><a href="index.html" title="首页">首页</a></li>
+					<li class="active">我的</li>
+				</ol>
+			</div>
+		</div>
+
+		<div class="member-section container-fluid">
+			<div class="container">
+				<div class="row">
+					<!-- 会员卡 -->
+					<div class="col-md-5 col-sm-12 col-xs-12">
+						<div class="member-card">
+							<h4>会员中心</h4>
+							<div class="member-row"><span>姓名</span><strong id="mcName">未登录</strong></div>
+							<div class="member-row"><span>会员等级</span><strong id="mcLevel">访客</strong></div>
+							<div class="member-row"><span>可用积分</span><strong><span id="mcPoints">0</span> 分</strong></div>
+							<div class="member-row"><span>联系方式</span><strong id="mcPhone">—</strong></div>
+							<div id="logoutBox" style="margin-top:22px;display:none;">
+								<button type="button" class="mini-btn" id="btnLogout">退出登录</button>
+								<a class="mini-btn" href="booking.html">去预订</a>
+							</div>
+							<p id="guestHint" style="margin-top:18px;color:#999;font-size:13px;line-height:1.9;">
+								登录后即可查看您的预订记录、会员积分与个人信息。
+							</p>
+						</div>
+					</div>
+
+					<!-- 登录 / 注册 -->
+					<div class="col-md-7 col-sm-12 col-xs-12">
+						<div class="member-card">
+							<div class="auth-tabs">
+								<div class="auth-tab active" data-tab="login">登录</div>
+								<div class="auth-tab" data-tab="register">注册</div>
+							</div>
+
+							<form class="auth-form" id="loginForm" novalidate>
+								<div class="form-group">
+									<label for="loginUsername">用户名</label>
+									<input type="text" class="form-control" id="loginUsername" placeholder="请输入用户名" autocomplete="username">
+								</div>
+								<div class="form-group">
+									<label for="loginPassword">密码</label>
+									<input type="password" class="form-control" id="loginPassword" placeholder="请输入密码" autocomplete="current-password">
+								</div>
+								<button type="submit" class="auth-btn">登录</button>
+								<div class="auth-msg" id="loginMsg"></div>
+								<div class="auth-hint">演示账号：admin / admin123（管理员）　user / user123（普通用户）</div>
+							</form>
+
+							<form class="auth-form" id="registerForm" style="display:none;" novalidate>
+								<div class="form-group">
+									<label for="regUsername">用户名</label>
+									<input type="text" class="form-control" id="regUsername" placeholder="3-20 个字符" autocomplete="username">
+								</div>
+								<div class="form-group">
+									<label for="regNickname">昵称（选填）</label>
+									<input type="text" class="form-control" id="regNickname" placeholder="显示名称">
+								</div>
+								<div class="form-group">
+									<label for="regPhone">手机号（选填）</label>
+									<input type="tel" class="form-control" id="regPhone" placeholder="用于接收预订单确认" maxlength="11">
+								</div>
+								<div class="form-group">
+									<label for="regPassword">密码</label>
+									<input type="password" class="form-control" id="regPassword" placeholder="至少 6 位" autocomplete="new-password">
+								</div>
+								<button type="submit" class="auth-btn">注册并登录</button>
+								<div class="auth-msg" id="registerMsg"></div>
+							</form>
+							<div id="quickPanel" style="display:none;">
+								<h4 style="font-family:'Open Sans',serif;font-size:20px;color:#333;margin:0 0 16px;">快捷入口</h4>
+								<p style="color:#999;font-size:13px;line-height:1.9;margin-bottom:20px;">您已登录，可以直接预订或管理订单。</p>
+								<a class="mini-btn" href="booking.html" style="display:inline-block;padding:8px 16px;text-decoration:none;">预订客房 / 餐饮</a>
+								<a class="mini-btn" href="admin.html" id="quickAdmin" style="display:none;display:inline-block;padding:8px 16px;text-decoration:none;">进入后台管理</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 我的预订记录 -->
+		<div class="bk-orders container-fluid" id="myBookingsWrap" style="display:none;">
+			<div class="container">
+				<div class="section-header section-header-2">
+					<h3>我的 <span>预订记录</span></h3>
+				</div>
+				<table class="bk-table" id="myBookingsTable">
+					<thead>
+						<tr>
+							<th>订单号</th><th>项目</th><th>入住 / 退房</th><th>数量</th><th>金额</th><th>状态</th><th>操作</th>
+						</tr>
+					</thead>
+					<tbody id="myBookingsBody"></tbody>
+				</table>
+				<div class="bk-empty" id="myBookingsEmpty">还没有预订记录，<a href="booking.html" style="color:#31cec3;">去预订</a>。</div>
+			</div>
+		</div>
+	</main>
+
+	<!-- Footer Main -->
+	<footer id="footer-main" class="footer-main container-fluid no-padding">
+		<div class="top-footer">
+			<div class="container">
+				<aside class="col-md-3 col-sm-6 col-xs-6 ftr-widget widget_about">
+					<h3 class="widget-title">关于我们的 <span>MAX</span></h3>
+					<p>MAX 酒店坐落于海湾之畔，拥有 216 间客房与套房、三间特色餐厅与 800㎡ 会议空间。我们相信好的服务是恰到好处：不打扰，但总在您需要的时候出现。</p>
+					<ul>
+						<li><a href="#" title="脸书"><i class="fa fa-facebook"></i></a></li>
+						<li><a href="#" title="推特"><i class="fa fa-twitter"></i></a></li>
+						<li><a href="#" title="谷歌"><i class="fa fa-google-plus"></i></a></li>
+						<li><a href="#" title="领英"><i class="fa fa-linkedin"></i></a></li>
+					</ul>
+				</aside>
+				<aside class="col-md-2 col-sm-6 col-xs-6 ftr-widget widget_links">
+					<h3 class="widget-title">实用 <span>链接</span></h3>
+					<ul>
+						<li><a href="index.html" title="首页">首页</a></li>
+						<li><a href="rooms.html" title="客房">客房</a></li>
+						<li><a href="dining.html" title="餐饮">餐饮</a></li>
+						<li><a href="entertainment.html" title="娱乐">娱乐</a></li>
+						<li><a href="my.html" title="我的">我的</a></li>
+					</ul>
+				</aside>
+				<aside class="col-md-3 col-sm-6 col-xs-6 ftr-widget widget_hours">
+					<h3 class="widget-title">营业 <span>时间</span></h3>
+					<p>周一 <span>-</span> 上午9:00至下午6:00</p>
+					<p>周二 <span>-</span> 上午9:00至下午6:00</p>
+					<p>周三 <span>-</span> 上午9:00至下午6:00</p>
+					<p>周四 <span>-</span> 上午9:00至下午6:00</p>
+					<p>周五 <span>-</span> 上午9:00至下午6:00</p>
+					<p>周六 <span>-</span> 上午9:00至下午6:00</p>
+				</aside>
+				<aside class="col-md-4 col-sm-6 col-xs-6 ftr-widget widget_destination">
+					<h3 class="widget-title">热门 <span>目的地</span></h3>
+					<ul>
+						<li><a href="#" title=""><img src="images/desti-1.jpg" alt="目的地"></a></li>
+						<li><a href="#" title=""><img src="images/desti-2.jpg" alt="目的地"></a></li>
+						<li><a href="#" title=""><img src="images/desti-3.jpg" alt="目的地"></a></li>
+						<li><a href="#" title=""><img src="images/desti-4.jpg" alt="目的地"></a></li>
+					</ul>
+				</aside>
+			</div>
+		</div><!-- Top Footer /- -->
+		
+		<div class="bottom-footer container-fluid">
+			<div class="container">
+				<div class="col-md-3 col-sm-12 col-xs-12 coyright-content">
+					<p>版权所有 &copy; 2017。公司名称 保留所有权利。<a target="_blank" href="http://sc.chinaz.com/moban/">网页模板</a></p>
+				</div>
+				<div class="col-md-9 col-sm-12 col-xs-12">
+					<nav class="navbar navbar-default ow-navigation">
+						<div class="navbar-header">
+							<button aria-controls="ftr-navbar" aria-expanded="false" data-target="#ftr-navbar" data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+								<span class="sr-only">切换导航</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+						</div>
+						<div class="navbar-collapse collapse" id="ftr-navbar">
+							<ul class="nav navbar-nav">
+								<li><a href="index.html" title="首页">首页</a></li>
+								<li><a href="rooms.html" title="客房">客房</a></li>
+								<li><a href="dining.html" title="餐饮">餐饮</a></li>
+								<li><a href="entertainment.html" title="娱乐">娱乐</a></li>
+								<li class="active"><a href="my.html" title="我的">我的</a></li>
+							</ul>
+						</div><!--/.nav-collapse -->
+					</nav>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<script src="js/jquery.min.js"></script>
+	<script src="libraries/lib.js"></script>
+	<script src="js/functions.js"></script>
+	<script src="js/auth.js"></script>
+	<script src="js/member.js"></script>
+</body>
+</html>
