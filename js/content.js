@@ -6,7 +6,7 @@
 (function ($) {
   'use strict';
 
-  var API = 'http://127.0.0.1:8080/api';
+  var API = 'https://hotel-backend-vfso.onrender.com/api';
 
   function money(n) { return '¥' + Number(n || 0).toLocaleString('zh-CN'); }
 
