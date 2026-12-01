@@ -5,7 +5,7 @@
 (function (window, $) {
   'use strict';
 
-  var API = 'http://127.0.0.1:8080/api';
+  var API = 'https://hotel-backend-vfso.onrender.com/api';
   var TOKEN_KEY = 'max_token';
   var USER_KEY = 'max_user';
 
