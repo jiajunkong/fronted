@@ -8,7 +8,7 @@
   'use strict';
 
   /* ---------- 配置 ---------- */
-  var API_BASE = 'http://127.0.0.1:8080/api/bookings';
+  var API_BASE = 'https://hotel-backend-vfso.onrender.com/api/bookings';
   var CURRENCY = '¥';
   var STORAGE_KEY = 'max_booking_orders';
   var MAX_QTY = 5;
